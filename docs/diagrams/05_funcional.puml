@@ -1,0 +1,92 @@
+@startuml Diagrama_Funcional
+left to right direction
+skinparam defaultFontName Arial
+skinparam backgroundColor #FAFAFA
+skinparam actorStyle awesome
+skinparam usecase {
+    BackgroundColor #FAFAFA
+    BorderColor #555555
+    ArrowColor #333333
+}
+
+title Diagrama Funcional (Casos de Uso) — GameHub
+
+actor "Cliente\n(ROLE_CLIENTE)" as cliente
+actor "Administrador\n(ROLE_ADMIN)" as admin
+actor "Visitante\n(sin sesión)" as visitante
+
+rectangle "GameHub — Sistema" {
+
+    package "Autenticación" {
+        usecase "Registrarse" as UC_REGISTER
+        usecase "Iniciar Sesión\n(obtener JWT)" as UC_LOGIN
+        usecase "Refrescar Token" as UC_REFRESH
+        usecase "Cerrar Sesión" as UC_LOGOUT
+    }
+
+    package "Catálogo de Videojuegos" {
+        usecase "Ver catálogo\n(listar y filtrar)" as UC_LIST_VJ
+        usecase "Ver detalle\nde videojuego" as UC_DETAIL_VJ
+        usecase "Crear videojuego" as UC_CREATE_VJ
+        usecase "Editar videojuego" as UC_EDIT_VJ
+        usecase "Eliminar videojuego" as UC_DEL_VJ
+        usecase "Gestionar categorías" as UC_CAT
+    }
+
+    package "Carrito de Compras" {
+        usecase "Ver mi carrito" as UC_VIEW_CART
+        usecase "Agregar ítem\nal carrito" as UC_ADD_CART
+        usecase "Actualizar cantidad" as UC_UPDATE_CART
+        usecase "Eliminar ítem" as UC_DEL_CART
+        usecase "Vaciar carrito" as UC_CLEAR_CART
+    }
+
+    package "Pedidos" {
+        usecase "Crear pedido\ndesde carrito" as UC_CREATE_ORDER
+        usecase "Ver mis pedidos" as UC_MY_ORDERS
+        usecase "Ver detalle\nde pedido" as UC_ORDER_DETAIL
+        usecase "Gestionar todos\nlos pedidos" as UC_MANAGE_ORDERS
+        usecase "Actualizar estado\nde pedido" as UC_UPDATE_STATUS
+    }
+
+    package "Administración" {
+        usecase "Ver usuarios\nregistrados" as UC_USERS
+        usecase "Gestionar menú\nde navegación" as UC_MENU
+    }
+}
+
+' Visitante
+visitante --> UC_REGISTER
+visitante --> UC_LOGIN
+visitante --> UC_LIST_VJ
+visitante --> UC_DETAIL_VJ
+
+' Cliente
+cliente --> UC_LOGIN
+cliente --> UC_REFRESH
+cliente --> UC_LOGOUT
+cliente --> UC_LIST_VJ
+cliente --> UC_DETAIL_VJ
+cliente --> UC_VIEW_CART
+cliente --> UC_ADD_CART
+cliente --> UC_UPDATE_CART
+cliente --> UC_DEL_CART
+cliente --> UC_CLEAR_CART
+cliente --> UC_CREATE_ORDER
+cliente --> UC_MY_ORDERS
+cliente --> UC_ORDER_DETAIL
+
+' Admin
+admin --> UC_LOGIN
+admin --> UC_LOGOUT
+admin --> UC_CREATE_VJ
+admin --> UC_EDIT_VJ
+admin --> UC_DEL_VJ
+admin --> UC_CAT
+admin --> UC_LIST_VJ
+admin --> UC_MANAGE_ORDERS
+admin --> UC_UPDATE_STATUS
+admin --> UC_USERS
+admin --> UC_MENU
+
+@enduml

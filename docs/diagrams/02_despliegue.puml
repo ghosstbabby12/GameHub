@@ -1,0 +1,37 @@
+@startuml Diagrama_de_Despliegue
+skinparam linetype ortho
+skinparam defaultFontName Arial
+skinparam backgroundColor #FAFAFA
+
+title Diagrama de Despliegue — GameHub
+
+node "Dispositivo del Cliente" <<device>> {
+    node "Navegador Web" <<browser>> {
+        artifact "Angular Frontend\n(gamehub-frontend)" as frontend
+    }
+}
+
+node "Servidor de Aplicaciones" <<server>> {
+    node "JVM (Java 17)" {
+        artifact "GameHub Backend\n(Spring Boot 3.3.5 · puerto 8080)" as backend {
+            component "REST Controllers\n/api/auth, /api/videojuegos\n/api/carrito, /api/pedidos" as controllers
+            component "Spring Security\n+ JWT Filter" as security
+            component "Capa de Servicio\n(Business Logic)" as services
+            component "Spring Data JPA\n(Repositories)" as repos
+        }
+    }
+}
+
+node "Servidor de Base de Datos" <<server>> {
+    database "PostgreSQL\n(tiendajuegos)" as db {
+        storage "Tablas:\nusuarios, clientes, admins\nvideojuegos, categorias\ncarritos, pedidos, refresh_tokens" as tables
+    }
+}
+
+frontend --> backend : "HTTP REST\n(JSON · puerto 8080)"
+controllers --> security : "filtra request"
+controllers --> services : "delega lógica"
+services --> repos : "acceso a datos"
+repos --> db : "JDBC / Hibernate\n(puerto 5432)"
+
+@enduml

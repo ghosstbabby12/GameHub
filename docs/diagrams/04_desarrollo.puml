@@ -1,0 +1,126 @@
+@startuml Diagrama_de_Desarrollo
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam backgroundColor #FAFAFA
+skinparam linetype ortho
+
+title Diagrama de Desarrollo (Paquetes) — GameHub
+
+package "com.gamehub.store" {
+
+    package "controller" #E8F4FD {
+        class AuthController
+        class VideojuegoController
+        class CarritoController
+        class PedidoController
+        class CategoriaController
+        class AdminController
+        class MenuOpcionController
+    }
+
+    package "service" #EDF7ED {
+        interface IAuthService
+        interface IVideojuegoService
+        interface ICarritoService
+        interface IPedidoService
+        interface ICategoriaService
+        interface IMenuOpcionService
+        interface IConsultable <<generic>>
+        interface IModificable <<generic>>
+
+        package "impl" #D6EFCB {
+            class AuthService
+            class VideojuegoService
+            class CarritoService
+            class PedidoService
+            class CategoriaService
+            class MenuOpcionService
+            class RefreshTokenService
+        }
+    }
+
+    package "model" #FFF8E1 {
+        class Usuario
+        class Cliente
+        class Admin
+        class Videojuego
+        class Categoria
+        class Carrito
+        class ItemCarrito
+        class Pedido
+        class ItemPedido
+        class RefreshToken
+        class MenuOpcion
+        enum Rol
+        enum Plataforma
+        enum Genero
+        enum EstadoPedido
+    }
+
+    package "entity" #FFF3E0 {
+        abstract class Persona
+    }
+
+    package "repository" #F3E5F5 {
+        interface UsuarioRepository
+        interface ClienteRepository
+        interface AdminRepository
+        interface VideojuegoRepository
+        interface CategoriaRepository
+        interface CarritoRepository
+        interface ItemCarritoRepository
+        interface PedidoRepository
+        interface ItemPedidoRepository
+        interface RefreshTokenRepository
+        interface MenuOpcionRepository
+    }
+
+    package "dto" #FCE4EC {
+        class LoginRequestDTO
+        class AuthResponseDTO
+        class RegisterDTO
+        class VideojuegoDTO
+        class VideojuegoCreateDTO
+        class CarritoDTO
+        class ItemCarritoDTO
+        class AgregarItemDTO
+        class PedidoDTO
+        class ItemPedidoDTO
+        class AdminPedidoCreateDTO
+        class CategoriaDTO
+        class UsuarioAdminDTO
+        class AdminDTO
+        class MenuOpcionDTO
+        class TokenRefreshRequestDTO
+        class TokenRefreshResponseDTO
+    }
+
+    package "security" #E8EAF6 {
+        class SecurityConfig
+        class AuthTokenFilter
+        class AuthEntryPointJwt
+        class UserDetailsServiceImpl
+    }
+
+    package "config" #E0F2F1 {
+        class DataInitializer
+        class CorsConfig
+    }
+
+    package "util" #FFFDE7 {
+        class JwtUtils
+    }
+}
+
+' Dependencias entre capas
+controller ..> service : usa
+service ..> repository : usa
+service ..> model : usa
+controller ..> dto : usa/retorna
+repository ..> model : gestiona
+security ..> model : autentica
+security ..> repository : consulta
+model ..> entity : extiende
+util ..> model : genera tokens
+
+@enduml

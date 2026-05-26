@@ -1,0 +1,21 @@
+@startuml Modelo_de_Contexto
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+LAYOUT_WITH_LEGEND()
+
+title Modelo de Contexto — GameHub
+
+Person(cliente, "Cliente", "Usuario registrado que navega, agrega al carrito y realiza compras de videojuegos.")
+Person(admin, "Administrador", "Gestiona el catálogo, pedidos y usuarios del sistema.")
+
+System(gamehub, "GameHub", "Plataforma de tienda de videojuegos.\nFrontend Angular + Backend Spring Boot REST API.")
+
+System_Ext(db, "PostgreSQL", "Base de datos relacional.\nAlmacena usuarios, videojuegos, pedidos y carritos.")
+System_Ext(navegador, "Navegador Web", "Interfaz de usuario Angular servida al cliente.")
+
+Rel(cliente, navegador, "Usa")
+Rel(navegador, gamehub, "Consume API REST", "HTTPS / JSON")
+Rel(admin, gamehub, "Administra", "HTTPS / JSON")
+Rel(gamehub, db, "Lee y escribe", "JDBC / JPA")
+
+@enduml

@@ -1,0 +1,139 @@
+@startuml Diagrama_Conceptual
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam backgroundColor #FAFAFA
+hide empty members
+
+title Diagrama Conceptual — GameHub
+
+package "Personas" {
+    abstract class Persona {
+        nombre: String
+        apellido: String
+        {abstract} getTipoPersona(): String
+    }
+
+    class Usuario {
+        email: String
+        password: String
+        rol: Rol
+    }
+
+    class Cliente {
+        correo: String
+        telefono: String
+        direccion: String
+    }
+
+    class Admin {
+        email: String
+        cargo: String
+    }
+
+    enum Rol {
+        ADMIN
+        CLIENTE
+    }
+}
+
+package "Catálogo" {
+    class Videojuego {
+        titulo: String
+        descripcion: String
+        precio: BigDecimal
+        stock: Integer
+        disponible: Boolean
+        fechaLanzamiento: LocalDate
+        imagenUrl: String
+    }
+
+    class Categoria {
+        nombre: String
+        descripcion: String
+    }
+
+    enum Plataforma {
+        PC
+        PS5
+        XBOX
+        NINTENDO_SWITCH
+    }
+
+    enum Genero {
+        ACCION
+        RPG
+        DEPORTES
+        ESTRATEGIA
+        AVENTURA
+        SIMULACION
+    }
+}
+
+package "Compras" {
+    class Carrito {
+        usuarioEmail: String
+        fechaActualizacion: LocalDateTime
+    }
+
+    class ItemCarrito {
+        cantidad: Integer
+        precioUnitario: BigDecimal
+    }
+
+    class Pedido {
+        fecha: LocalDateTime
+        total: BigDecimal
+        estado: EstadoPedido
+    }
+
+    class ItemPedido {
+        cantidad: Integer
+        precioUnitario: BigDecimal
+    }
+
+    enum EstadoPedido {
+        PENDIENTE
+        CONFIRMADO
+        ENVIADO
+        ENTREGADO
+        CANCELADO
+    }
+}
+
+package "Seguridad" {
+    class RefreshToken {
+        token: String
+        expiryDate: Instant
+    }
+
+    class MenuOpcion {
+        nombre: String
+        ruta: String
+        icono: String
+        orden: Integer
+        rol: String
+    }
+}
+
+' Herencia
+Persona <|-- Usuario
+Persona <|-- Cliente
+Persona <|-- Admin
+
+' Relaciones de dominio
+Usuario "1" *-- "0..1" RefreshToken : composición
+Usuario -- Rol
+
+Cliente "1" *-- "0..*" Pedido : composición
+Pedido "1" *-- "1..*" ItemPedido : composición
+ItemPedido "0..*" --> "1" Videojuego
+
+Carrito "1" *-- "0..*" ItemCarrito : composición
+ItemCarrito "0..*" --> "1" Videojuego
+
+Videojuego "0..*" --> "1" Categoria
+Videojuego -- Plataforma
+Videojuego -- Genero
+Pedido -- EstadoPedido
+
+@enduml
